@@ -18,10 +18,16 @@
         <h1>名産品を探す</h1>
       </div>
     </header>
-
+<section class="search-card">
+  <h2>🔍 自由に名産品を探す</h2>
+  <p>ホタテ・カニ・リンゴなど、お好きな名産品を自由に入力して検索できます。</p>
+  <input type="search" id="free-search" placeholder="例：ホタテ" style="width:100%;padding:12px;font-size:18px;">
+  <div id="free-search-links"></div>
+</section>
     <section class="search-card" aria-labelledby="search-title">
       <div class="map-accent" aria-hidden="true">日本の“おいしい”を<br />まちから発見。</div>
       <h2 id="search-title">地域を選んでください</h2>
+      <p>都道府県・市区町村を選ぶと、各地のおすすめ名産品の候補が表示されます。</p>
       <form id="search-form">
         <label for="prefecture">都道府県</label>
         <div class="select-wrap">
@@ -111,5 +117,32 @@
   <script src="./hokkaido-cities.js"></script>
   <script src="./mie-cities.js"></script>
   <script src="./app.js"></script>
-</body>
+<script>
+const freeInput = document.getElementById("free-search");
+const freeLinks = document.getElementById("free-search-links");
+
+freeInput.addEventListener("input", function () {
+  const word = encodeURIComponent(freeInput.value.trim());
+  freeLinks.replaceChildren();
+  if (!word) return;
+
+  const sites = [
+    ["楽天市場", "https://search.rakuten.co.jp/search/mall/" + word + "/"],
+    ["Yahoo!ショッピング", "https://shopping.yahoo.co.jp/search?p=" + word],
+    ["Amazon", "https://www.amazon.co.jp/s?k=" + word],
+    ["JAタウン", "https://www.ja-town.com/shop/goods/search.aspx?keyword=" + word],
+    ["ふるさとチョイス", "https://www.furusato-tax.jp/search?q=" + word]
+  ];
+
+  sites.forEach(function (site) {
+    const link = document.createElement("a");
+    link.textContent = site[0] + "で検索";
+    link.href = site[1];
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.cssText = "display:block;padding:12px;margin:8px 0;background:#b93b24;color:white;border-radius:8px;text-align:center;text-decoration:none;";
+    freeLinks.appendChild(link);
+  });
+});
+</script></body>
 </html>
